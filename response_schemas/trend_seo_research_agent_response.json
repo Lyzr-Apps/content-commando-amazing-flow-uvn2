@@ -1,0 +1,26 @@
+{
+  "agent_name": "Trend & SEO Research Agent",
+  "agent_id": "69993bfca3f97c34732bae7f",
+  "description": "Searches the web for trending B2B SaaS topics, competitor content, relevant keywords, and audience engagement patterns related to the user's input topic",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "trending_angles": ["string"],
+      "keywords": ["string"],
+      "competitor_insights": ["string"],
+      "audience_patterns": ["string"],
+      "recommended_hooks": ["string"]
+    }
+  },
+  "example_response": {
+    "result": {
+      "trending_angles": ["sample string"],
+      "keywords": ["sample string"],
+      "competitor_insights": ["sample string"],
+      "audience_patterns": ["sample string"],
+      "recommended_hooks": ["sample string"]
+    }
+  }
+}

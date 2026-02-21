@@ -1,0 +1,54 @@
+{
+  "agent_name": "Multi-Platform Writing Agent",
+  "agent_id": "69993bfcabb8260c38f49355",
+  "description": "Generates brand-consistent post drafts tailored to LinkedIn (long-form professional), X (concise/punchy), Reddit (community-native discussion), and Threads (conversational) using research findings",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "linkedin_post": {
+        "content": "string",
+        "hashtags": "string",
+        "character_count": "number"
+      },
+      "x_post": {
+        "content": "string",
+        "hashtags": "string",
+        "character_count": "number"
+      },
+      "reddit_post": {
+        "title": "string",
+        "body": "string",
+        "subreddit_suggestion": "string"
+      },
+      "threads_post": {
+        "content": "string",
+        "character_count": "number"
+      }
+    }
+  },
+  "example_response": {
+    "result": {
+      "linkedin_post": {
+        "content": "The full LinkedIn post content",
+        "hashtags": "Relevant hashtags for the LinkedIn post",
+        "character_count": 0
+      },
+      "x_post": {
+        "content": "The X/Twitter post content under 280 chars",
+        "hashtags": "Optional hashtags",
+        "character_count": 0
+      },
+      "reddit_post": {
+        "title": "Compelling Reddit post title",
+        "body": "Reddit post body text",
+        "subreddit_suggestion": "Suggested subreddit for posting"
+      },
+      "threads_post": {
+        "content": "Threads post content under 500 chars",
+        "character_count": 0
+      }
+    }
+  }
+}

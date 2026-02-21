@@ -1,0 +1,34 @@
+{
+  "agent_name": "Post Publisher Agent",
+  "agent_id": "69993c2d989b4f2ac3c26b33",
+  "description": "Sends user-approved posts to their designated platforms \u2014 X via Twitter integration; LinkedIn, Reddit, and Threads via custom integrations",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "publishing_results": [
+        {
+          "platform": "string",
+          "status": "string",
+          "post_id": "string",
+          "error_message": "string",
+          "published_at": "string"
+        }
+      ]
+    }
+  },
+  "example_response": {
+    "result": {
+      "publishing_results": [
+        {
+          "platform": "The platform name (twitter, linkedin, reddit, threads)",
+          "status": "Publishing status: success, failed, or scheduled",
+          "post_id": "The post ID on the platform if published successfully",
+          "error_message": "Error message if publishing failed, empty string if success",
+          "published_at": "ISO timestamp of when the post was published"
+        }
+      ]
+    }
+  }
+}

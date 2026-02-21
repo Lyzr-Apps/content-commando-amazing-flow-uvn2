@@ -1,0 +1,120 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Topic Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "coordinator_agent",
+        "type": "Agent",
+        "label": "Content Team Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "69993c1093fc697812ccadcc",
+        "config": {
+          "name": "Content Team Coordinator",
+          "description": "Coordinates the research and writing sub-agents, routes topic/keyword input to research first, then passes findings to writing agent, and aggregates final platform-specific drafts for review",
+          "role": "Content operations manager coordinating research and writing teams",
+          "provider": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.3,
+          "top_p": 1,
+          "is_manager": true,
+          "managed_agents": [
+            "69993bfca3f97c34732bae7f",
+            "69993bfcabb8260c38f49355"
+          ]
+        }
+      },
+      {
+        "id": "research_agent",
+        "type": "Agent",
+        "label": "Trend & SEO Research Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69993bfca3f97c34732bae7f",
+        "config": {
+          "name": "Trend & SEO Research Agent",
+          "description": "Searches the web for trending B2B SaaS topics, competitor content, relevant keywords, and audience engagement patterns related to the user's input topic",
+          "role": "B2B SaaS trend and SEO research specialist",
+          "provider": "perplexity",
+          "model": "sonar-pro",
+          "temperature": 0.2,
+          "top_p": 1,
+          "is_sub_agent": true,
+          "parent_agent": "69993c1093fc697812ccadcc"
+        }
+      },
+      {
+        "id": "writing_agent",
+        "type": "Agent",
+        "label": "Multi-Platform Writing Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69993bfcabb8260c38f49355",
+        "config": {
+          "name": "Multi-Platform Writing Agent",
+          "description": "Generates brand-consistent post drafts tailored to LinkedIn (long-form professional), X (concise/punchy), Reddit (community-native discussion), and Threads (conversational) using research findings",
+          "role": "Multi-platform B2B SaaS content writer",
+          "provider": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.7,
+          "top_p": 0.95,
+          "is_sub_agent": true,
+          "parent_agent": "69993c1093fc697812ccadcc"
+        }
+      },
+      {
+        "id": "publisher_agent",
+        "type": "Agent",
+        "label": "Post Publisher Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69993c2d989b4f2ac3c26b33",
+        "config": {
+          "name": "Post Publisher Agent",
+          "description": "Sends user-approved posts to their designated platforms — X via Twitter integration; LinkedIn, Reddit, and Threads via custom integrations",
+          "role": "Social media publishing specialist",
+          "provider": "openai",
+          "model": "gpt-4.1",
+          "temperature": 0.2,
+          "top_p": 1,
+          "tools": [
+            {
+              "tool_name": "twitter",
+              "tool_source": "composio",
+              "action_names": ["TWITTER_CREATION_OF_A_POST"]
+            }
+          ]
+        }
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Published Content",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "coordinator_agent"
+      },
+      {
+        "source": "coordinator_agent",
+        "target": "research_agent"
+      },
+      {
+        "source": "coordinator_agent",
+        "target": "writing_agent"
+      },
+      {
+        "source": "coordinator_agent",
+        "target": "publisher_agent"
+      },
+      {
+        "source": "publisher_agent",
+        "target": "output_node"
+      }
+    ]
+  }
+}

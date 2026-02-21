@@ -1,0 +1,61 @@
+{
+  "agents": {
+    "trend_seo_research_agent": {
+      "agent_id": "69993bfca3f97c34732bae7f",
+      "name": "Trend & SEO Research Agent",
+      "type": "sub_agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "parent_agent_id": "69993c1093fc697812ccadcc",
+      "response_schema_file": "response_schemas/trend_seo_research_agent_response.json"
+    },
+    "multi_platform_writing_agent": {
+      "agent_id": "69993bfcabb8260c38f49355",
+      "name": "Multi-Platform Writing Agent",
+      "type": "sub_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "parent_agent_id": "69993c1093fc697812ccadcc",
+      "response_schema_file": "response_schemas/multi_platform_writing_agent_response.json"
+    },
+    "content_team_coordinator": {
+      "agent_id": "69993c1093fc697812ccadcc",
+      "name": "Content Team Coordinator",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        "69993bfca3f97c34732bae7f",
+        "69993bfcabb8260c38f49355"
+      ],
+      "response_schema_file": "response_schemas/content_team_coordinator_response.json"
+    },
+    "post_publisher_agent": {
+      "agent_id": "69993c2d989b4f2ac3c26b33",
+      "name": "Post Publisher Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": ["twitter:TWITTER_CREATION_OF_A_POST"],
+      "response_schema_file": "response_schemas/post_publisher_agent_response.json"
+    }
+  },
+  "workflow_id": "contentforge_multi_platform_publishing",
+  "created_at": "2026-02-21",
+  "agent_count": 4,
+  "manager_subagent_relationships": {
+    "69993c1093fc697812ccadcc": {
+      "manager_name": "Content Team Coordinator",
+      "sub_agents": [
+        {
+          "agent_id": "69993bfca3f97c34732bae7f",
+          "name": "Trend & SEO Research Agent"
+        },
+        {
+          "agent_id": "69993bfcabb8260c38f49355",
+          "name": "Multi-Platform Writing Agent"
+        }
+      ]
+    }
+  }
+}

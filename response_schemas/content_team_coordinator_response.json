@@ -1,0 +1,92 @@
+{
+  "agent_name": "Content Team Coordinator",
+  "agent_id": "69993c1093fc697812ccadcc",
+  "description": "Coordinates the research and writing sub-agents, routes topic/keyword input to research first, then passes findings to writing agent, and aggregates final platform-specific drafts for review",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "research": {
+        "trending_angles": [
+          "string"
+        ],
+        "keywords": [
+          "string"
+        ],
+        "competitor_insights": [
+          "string"
+        ],
+        "audience_patterns": [
+          "string"
+        ],
+        "recommended_hooks": [
+          "string"
+        ]
+      },
+      "drafts": {
+        "linkedin_post": {
+          "content": "string",
+          "hashtags": "string",
+          "character_count": "number"
+        },
+        "x_post": {
+          "content": "string",
+          "hashtags": "string",
+          "character_count": "number"
+        },
+        "reddit_post": {
+          "title": "string",
+          "body": "string",
+          "subreddit_suggestion": "string"
+        },
+        "threads_post": {
+          "content": "string",
+          "character_count": "number"
+        }
+      }
+    }
+  },
+  "example_response": {
+    "result": {
+      "research": {
+        "trending_angles": [
+          "sample string"
+        ],
+        "keywords": [
+          "sample string"
+        ],
+        "competitor_insights": [
+          "sample string"
+        ],
+        "audience_patterns": [
+          "sample string"
+        ],
+        "recommended_hooks": [
+          "sample string"
+        ]
+      },
+      "drafts": {
+        "linkedin_post": {
+          "content": "sample string",
+          "hashtags": "sample string",
+          "character_count": 0
+        },
+        "x_post": {
+          "content": "sample string",
+          "hashtags": "sample string",
+          "character_count": 0
+        },
+        "reddit_post": {
+          "title": "sample string",
+          "body": "sample string",
+          "subreddit_suggestion": "sample string"
+        },
+        "threads_post": {
+          "content": "sample string",
+          "character_count": 0
+        }
+      }
+    }
+  }
+}
